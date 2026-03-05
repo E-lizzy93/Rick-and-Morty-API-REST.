@@ -1,26 +1,10 @@
-/**
- * API REST #1 - Rick and Morty
- *
- * Objetivos:
- * - Obtener personajes desde el endpoint:
- *   https://rickandmortyapi.com/api/character/1,2,3,4,5,6,7,8,9,10
- * - Mostrar lista con: id, name, species, image
- * - Agrupar por species (lista ordenada)
- * - Mostrar ficha individual
- * - Optimización: fetch SOLO la primera vez. Luego usar caché (memoria).
- */
 
-// Endpoint fijo del ejercicio
 const ENDPOINT = "https://rickandmortyapi.com/api/character/1,2,3,4,5,6,7,8,9,10";
 
-/**
- * Cache en memoria:
- * - null => aún no hemos cargado nada
- * - []   => lista de personajes ya cargada
- */
+
 let personajesCache = null;
 
-/* ========= DOM ========= */
+
 const btnFetch = document.querySelector("#btnFetch");
 const btnListar = document.querySelector("#btnListar");
 const btnAgrupar = document.querySelector("#btnAgrupar");
@@ -29,7 +13,7 @@ const btnFicha = document.querySelector("#btnFicha");
 const statusText = document.querySelector("#statusText");
 const output = document.querySelector("#output");
 
-/* ========= Helpers UI ========= */
+
 function setStatus(texto) {
   statusText.textContent = `Estado: ${texto}`;
 }
@@ -38,9 +22,6 @@ function limpiarOutput() {
   output.innerHTML = `<p class="muted">Aquí se mostrará la lista / agrupación / ficha.</p>`;
 }
 
-/**
- * Pequeña utilidad: crea elementos
- */
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -48,16 +29,9 @@ function el(tag, className, text) {
   return node;
 }
 
-/* =========================================================
-   1) Cargar datos (con optimización)
-   ========================================================= */
 
-/**
- * Carga los personajes desde la API SOLO si no están en caché.
- * Si ya están en caché, retorna esos datos sin hacer fetch.
- */
 async function getPersonajes() {
-  // Si ya hay caché, devolvemos eso.
+ 
   if (Array.isArray(personajesCache)) {
     console.log("📦 Usando datos desde caché (NO se llama a la API).");
     setStatus("usando caché local (sin fetch)");
@@ -69,14 +43,13 @@ async function getPersonajes() {
 
   const res = await fetch(ENDPOINT);
 
-  // Manejo básico de error HTTP
+
   if (!res.ok) {
     throw new Error(`Error HTTP: ${res.status} ${res.statusText}`);
   }
 
   const data = await res.json();
 
-  // Guardamos en caché para próximas veces
   personajesCache = data;
 
   console.log("✅ Datos recibidos y guardados en caché:", personajesCache);
@@ -84,10 +57,6 @@ async function getPersonajes() {
 
   return personajesCache;
 }
-
-/* =========================================================
-   2) Render: lista de personajes
-   ========================================================= */
 
 function renderLista(personajes) {
   limpiarOutput();
@@ -102,17 +71,7 @@ function renderLista(personajes) {
   output.appendChild(ul);
 }
 
-/* =========================================================
-   3) Agrupar por especie (ordenado)
-   ========================================================= */
 
-/**
- * Agrupa usando reduce:
- * {
- *   "Human": [personaje1, personaje2...],
- *   "Alien": [...]
- * }
- */
 function agruparPorEspecie(personajes) {
   return personajes.reduce((acc, p) => {
     const key = p.species || "Unknown";
@@ -127,11 +86,11 @@ function renderAgrupadoPorEspecie(personajes) {
 
   const grupos = agruparPorEspecie(personajes);
 
-  // Ordenamos las especies alfabéticamente
+ 
   const especiesOrdenadas = Object.keys(grupos).sort((a, b) => a.localeCompare(b));
 
   especiesOrdenadas.forEach((especie) => {
-    // Ordenamos personajes por nombre dentro de cada especie (opcional pero bonito)
+   
     const items = grupos[especie].slice().sort((a, b) => a.name.localeCompare(b.name));
 
     const box = el("div", "group");
@@ -150,9 +109,6 @@ function renderAgrupadoPorEspecie(personajes) {
   });
 }
 
-/* =========================================================
-   4) Ficha individual
-   ========================================================= */
 
 function renderFicha(personaje) {
   limpiarOutput();
@@ -174,12 +130,9 @@ function renderFicha(personaje) {
   output.appendChild(card);
 }
 
-/* =========================================================
-   5) Poblar select para ficha
-   ========================================================= */
 
 function poblarSelect(personajes) {
-  selectPersonaje.innerHTML = ""; // limpiamos
+  selectPersonaje.innerHTML = ""; 
   const opt0 = document.createElement("option");
   opt0.value = "";
   opt0.textContent = "Selecciona un personaje…";
@@ -196,9 +149,6 @@ function poblarSelect(personajes) {
   btnFicha.disabled = false;
 }
 
-/* =========================================================
-   Eventos de botones
-   ========================================================= */
 
 btnFetch.addEventListener("click", async () => {
   try {
@@ -212,11 +162,7 @@ btnFetch.addEventListener("click", async () => {
   }
 });
 
-/**
- * Mostrar lista local:
- * - si no hay caché aún, cargamos (una vez) y mostramos
- * - si ya hay caché, mostramos sin fetch
- */
+
 btnListar.addEventListener("click", async () => {
   try {
     const personajes = await getPersonajes();
