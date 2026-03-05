@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad: Rick and Morty API</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Actividad Consumo de API REST: Rick and Morty</h1>
+        
+        <p id="statusText">Estado: Esperando acción...</p>
+
+        <div class="menu-buttons">
+            <button id="btnFetch">1. Obtener/Cargar Personajes</button>
+            
+            <button id="btnListar">Listar Personajes</button>
+            
+            <button id="btnAgrupar">2. Agrupar por Especie</button>
+        </div>
+
+        <hr>
+
+        <div class="ficha-selector">
+            <h3>3. Ver Ficha Individual</h3>
+            <select id="selectPersonaje" disabled>
+                <option value="">Carga los personajes primero...</option>
+            </select>
+            <button id="btnFicha" disabled>Generar Ficha</button>
+        </div>
+
+        <hr>
+
+        <div id="output">
+            <p class="muted">Aquí se mostrará la lista / agrupación / ficha.</p>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
